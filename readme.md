@@ -4,6 +4,21 @@ Portfólio de engenharia front-end em React: um **hub** que apresenta **8 projet
 
 **Site:** https://components-dusky-nine.vercel.app
 
+<p align="center">
+  <img alt="Hub no computador, a 1280 px, no tema escuro: o título &quot;Sete ideias antigas, reconstruídas com React moderno&quot;, os botões Explorar projetos e Ver no GitHub, os números 8 projetos, 1 instalação e 0 código legado e, à direita, a grade colorida dos 8 projetos, de 01 Flix a 08 Trilha React" src="./docs/imagens/hub-computador.jpg" width="620">
+  <img alt="Hub no celular, a 375 px: o menu compacto com GitHub e Menu, o mesmo título, os 2 botões um embaixo do outro, os 3 números e o começo da grade com o Flix e o Cadastro" src="./docs/imagens/hub-celular.jpg" width="200">
+</p>
+<p align="center"><sub>Capturas do site publicado em 06/12/2026.</sub></p>
+
+## Experimente em 30 segundos
+
+1. Abra o [site](https://components-dusky-nine.vercel.app) e clique em **Explorar projetos**. Cada um dos 8 projetos tem uma seção com a demonstração ao vivo.
+2. Na seção **03 · Portal de Heróis**, busque um herói e abra a ficha dele: são 12 heróis originais, em 2 universos e 3 equipes.
+3. Na seção **02 · Cadastro**, cadastre um cliente e exclua outro: a exclusão pede confirmação num diálogo e oferece "Desfazer". Os dados ficam na memória do navegador.
+4. Tudo funciona só pelo teclado, com Tab, Enter e Esc. A cada PR, os testes de navegação conferem o Tab e o Enter nos 8 projetos, e o Esc no diálogo do Cadastro.
+
+As **05 · Tarefas**, a origem "API" do Cadastro e o **04 · Formulários no Servidor** dependem do servidor no Render, que ainda não está no ar (#28): no site, as Tarefas ficam em "Carregando tarefas…" (conferido em 06/12/2026).
+
 ## Estado e próximos passos (ciclo de 16/11/2026)
 
 **Critérios do MVP:** 10 de 12 atendidos; Finalizado: sim. Os 2 parciais dependem do responsável (#28, #27). O único alerta do Dependabot (`minimatch`, só do lint) está aceito na [ADR 0005](docs/adr/0005-aceitar-alertas-de-desenvolvimento-do-dependabot.md). Detalhes em [`docs/MVP.md`](docs/MVP.md).
