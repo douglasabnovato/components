@@ -5,19 +5,19 @@ Portfólio de engenharia front-end em React: um **hub** que apresenta **8 projet
 **Site:** https://components-dusky-nine.vercel.app
 
 <p align="center">
-  <img alt="Hub no computador, a 1280 px, no tema escuro: o título &quot;Sete ideias antigas, reconstruídas com React moderno&quot;, os botões Explorar projetos e Ver no GitHub, os números 8 projetos, 1 instalação e 0 código legado e, à direita, a grade colorida dos 8 projetos, de 01 Flix a 08 Trilha React" src="./docs/imagens/hub-computador.jpg" width="620">
-  <img alt="Hub no celular, a 375 px: o menu compacto com GitHub e Menu, o mesmo título, os 2 botões um embaixo do outro, os 3 números e o começo da grade com o Flix e o Cadastro" src="./docs/imagens/hub-celular.jpg" width="200">
+  <img alt="Hub no computador, a 1280 px, no tema escuro: o título, os botões Explorar projetos e Ver no GitHub e a grade colorida dos 8 projetos" src="./docs/imagens/hub-computador.jpg" width="620">
+  <img alt="Hub no celular, a 375 px, no tema escuro: o título, os 2 botões um embaixo do outro, os números e o começo da grade" src="./docs/imagens/hub-celular.jpg" width="200">
 </p>
 <p align="center"><sub>Capturas do site publicado em 06/12/2026.</sub></p>
 
 ## Experimente em 30 segundos
 
-1. Abra o [site](https://components-dusky-nine.vercel.app) e clique em **Explorar projetos**. Cada um dos 8 projetos tem uma seção com a demonstração ao vivo.
-2. Na seção **03 · Portal de Heróis**, busque um herói e abra a ficha dele: são 12 heróis originais, em 2 universos e 3 equipes.
-3. Na seção **02 · Cadastro**, cadastre um cliente e exclua outro: a exclusão pede confirmação num diálogo e oferece "Desfazer". Os dados ficam na memória do navegador.
-4. Tudo funciona só pelo teclado, com Tab, Enter e Esc. A cada PR, os testes de navegação conferem o Tab e o Enter nos 8 projetos, e o Esc no diálogo do Cadastro.
+> **Aviso:** por enquanto, 3 partes dependem de um servidor que ainda não está no ar (#28): as **05 · Tarefas**, que ficam em "Carregando tarefas…", o **04 · Formulários no Servidor** e a origem "API" do Cadastro. O resto funciona direto no navegador.
 
-As **05 · Tarefas**, a origem "API" do Cadastro e o **04 · Formulários no Servidor** dependem do servidor no Render, que ainda não está no ar (#28): no site, as Tarefas ficam em "Carregando tarefas…" (conferido em 06/12/2026).
+1. Abra o [site](https://components-dusky-nine.vercel.app) e clique em **Explorar projetos**. Cada projeto tem uma seção própria, e 6 deles funcionam direto no navegador.
+2. Na seção **02 · Cadastro**, cadastre um cliente e exclua outro: a exclusão pede confirmação num diálogo e oferece "Desfazer". Os dados ficam na memória do navegador.
+3. Na seção **03 · Portal de Heróis**, busque, por exemplo, **Siriema** e abra a ficha: são 12 heróis originais, em 2 universos e 3 equipes.
+4. Experimente só com o teclado: Tab, Enter e Esc. A cada PR, os testes de navegação conferem o Tab e o Enter nos 8 projetos, e o Esc no diálogo do Cadastro.
 
 ## Estado e próximos passos (ciclo de 16/11/2026)
 
