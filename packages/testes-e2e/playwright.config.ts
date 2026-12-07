@@ -38,6 +38,8 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: naCI,
   retries: naCI ? 1 : 0,
+  /* Um teste que só passa no retry deixa o CI vermelho (#52): o retry segue para diagnóstico, não para esconder oscilação. */
+  failOnFlakyTests: naCI,
   workers: naCI ? 2 : undefined,
   timeout: 60_000,
   reporter: naCI ? [['github'], ['html', { open: 'never' }]] : [['list']],

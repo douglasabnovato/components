@@ -4,6 +4,21 @@ Portfólio de engenharia front-end em React: um **hub** que apresenta **8 projet
 
 **Site:** https://components-dusky-nine.vercel.app
 
+<p align="center">
+  <img alt="Hub no computador, a 1280 px, no tema escuro: o título, os botões Explorar projetos e Ver no GitHub e a grade colorida dos 8 projetos" src="./docs/imagens/hub-computador.jpg" width="620">
+  <img alt="Hub no celular, a 375 px, no tema escuro: o título, os 2 botões um embaixo do outro, os números e o começo da grade" src="./docs/imagens/hub-celular.jpg" width="200">
+</p>
+<p align="center"><sub>Capturas do site publicado em 06/12/2026.</sub></p>
+
+## Experimente em 30 segundos
+
+> **Aviso:** por enquanto, 3 partes dependem de um servidor que ainda não está no ar (#28): as **05 · Tarefas**, que ficam em "Carregando tarefas…", o **04 · Formulários no Servidor** e a origem "API" do Cadastro. O resto funciona direto no navegador.
+
+1. Abra o [site](https://components-dusky-nine.vercel.app) e clique em **Explorar projetos**. Cada projeto tem uma seção própria, e 6 deles funcionam direto no navegador.
+2. Na seção **02 · Cadastro**, cadastre um cliente e exclua outro: a exclusão pede confirmação num diálogo e oferece "Desfazer". Os dados ficam na memória do navegador.
+3. Na seção **03 · Portal de Heróis**, busque, por exemplo, **Siriema** e abra a ficha: são 12 heróis originais, em 2 universos e 3 equipes.
+4. Experimente só com o teclado: Tab, Enter e Esc. A cada PR, os testes de navegação conferem o Tab e o Enter nos 8 projetos, e o Esc no diálogo do Cadastro.
+
 ## Estado e próximos passos (ciclo de 16/11/2026)
 
 **Critérios do MVP:** 10 de 12 atendidos; Finalizado: sim. Os 2 parciais dependem do responsável (#28, #27). O único alerta do Dependabot (`minimatch`, só do lint) está aceito na [ADR 0005](docs/adr/0005-aceitar-alertas-de-desenvolvimento-do-dependabot.md). Detalhes em [`docs/MVP.md`](docs/MVP.md).
