@@ -9,10 +9,8 @@
 import AxeBuilder from '@axe-core/playwright'
 import { ecossistema, enderecoDoProjeto } from '@components/ui/ecossistema'
 import type { Page } from '@playwright/test'
+import { esperarPronto } from '../../suporte/pronto'
 import { expect, test } from '../../suporte/teste'
-
-/* As seções do hub chegam depois da pintura e do tempo ocioso; no dev, a primeira visita ainda transforma o módulo. */
-const ESPERA_SECOES_MS = 30_000
 
 const REGRAS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']
 
@@ -29,21 +27,10 @@ async function violacoes(page: Page) {
   )
 }
 
-/* Abre o projeto e espera o conteúdo principal, a rede e as animações finitas pararem.
-   O Motion mantém o fade de opacidade mesmo com movimento reduzido; medir o
-   contraste no meio dele acusa um texto que, parado, passa (run 43819879782). */
+/* Abre o projeto e espera o elemento próprio dele, sem networkidle (#52). */
 async function abrir(page: Page, numero: number) {
   await page.goto(endereco(numero))
-  await expect(page.locator('main').first()).toBeVisible()
-  if (numero === 0)
-    await expect(page.locator('#filho-8')).toBeAttached({ timeout: ESPERA_SECOES_MS })
-  await page.waitForLoadState('networkidle')
-  await page.waitForFunction(() =>
-    document
-      .getAnimations()
-      .filter((animacao) => animacao.effect?.getTiming().iterations !== Infinity)
-      .every((animacao) => animacao.playState !== 'running'),
-  )
+  await esperarPronto(page, numero)
 }
 
 for (const { numero, nome } of ecossistema) {
