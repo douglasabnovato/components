@@ -19,9 +19,9 @@ Portfólio de engenharia front-end em React: um **hub** que apresenta **8 projet
 3. Na seção **03 · Portal de Heróis**, busque, por exemplo, **Siriema** e abra a ficha: são 12 heróis originais, em 2 universos e 3 equipes.
 4. Experimente só com o teclado: Tab, Enter e Esc. A cada PR, os testes de navegação conferem o Tab e o Enter nos 8 projetos, e o Esc no diálogo do Cadastro.
 
-## Estado e próximos passos (ciclo de 16/11/2026)
+## Estado e próximos passos (revisão de 09/12/2026)
 
-**Critérios do MVP:** 10 de 12 atendidos; Finalizado: sim. Os 2 parciais dependem do responsável (#28, #27). O único alerta do Dependabot (`minimatch`, só do lint) está aceito na [ADR 0005](docs/adr/0005-aceitar-alertas-de-desenvolvimento-do-dependabot.md). Detalhes em [`docs/MVP.md`](docs/MVP.md).
+**Critérios do MVP:** 9 de 12 atendidos; Finalizado: não ([`docs/MVP.md`](docs/MVP.md), 09/12/2026). Os parciais 3 e 5 dependem do responsável (#28, #27). O 9 voltou a Parcial: há 6 alertas do Dependabot sem decisão (01 a 05/12), 2 deles de produção (`react-router`, corrigido na 8.5.1); o alerta do `minimatch` da ADR 0005 já fechou.
 
 **O que foi feito**
 
@@ -37,16 +37,18 @@ Portfólio de engenharia front-end em React: um **hub** que apresenta **8 projet
 
 **O que queremos fazer**
 
+- Decidir os 6 alertas do Dependabot de 01 a 05/12: subir o `react-router` para 8.5.1 (produção, #7 e #8) e o `cross-spawn` e o `minimatch` (desenvolvimento), o que baixa pacotes, ou uma ADR (responsável).
 - #28 Publicar o servidor no Render pelo Blueprint (responsável; passo a passo em [`docs/DEPLOY.md`](docs/DEPLOY.md)).
 - #27 Criar a conta do GoatCounter `douglasabnovato` (responsável; o código já está no site).
-- #41 Ligar os alertas do Dependabot e a varredura de segredos (responsável).
-- #42 Baixar o tempo de bloqueio (TBT) do hub.
-- #46 Tirar o `minimatch` vulnerável das dependências de lint: `typescript-eslint` 8.73.0 na sprint (18/11/2026); o alerta fecha no merge da `main`.
+- #41 Ligar a varredura de segredos (responsável); os alertas do Dependabot já respondem.
+- #76 Tarefas: sair do "Carregando tarefas…" quando a API não responde.
+- #77 Hub a 375 px: o título e o parágrafo passam da borda direita.
+- #78 Hub: "7 projetos" no title e na descrição, e "8 projetos" na página.
+- #60 Medir o LCP dos 8 filhos no site publicado.
+- #23 Dividir o JavaScript da primeira carga do hub.
 - #47 Rodar a navegação e o axe no site depois de cada merge na `main`.
-- #48 Alinhar o guia de hospedagem ao Blueprint do Render: feito na sprint (18/11/2026); fecha no merge da `main`.
-- #49 Pôr a checagem de formatação no CI: feita na sprint (18/11/2026); fecha no merge da `main`.
-- #50 Cobrir lista vazia e espera nas Tarefas: feito neste ciclo; fecha no merge da `main`.
-- #52 Testar o Esc nos diálogos e tirar o `networkidle` do teste do axe.
+
+Fechadas desde 16/11: #42, #46, #48, #49 e #50 (18 e 19/11) e #52 (07/12, PR #73).
 
 **Onde está a documentação**
 
