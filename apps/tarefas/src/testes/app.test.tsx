@@ -186,7 +186,9 @@ describe('API desligada', () => {
     await usuario.click(screen.getByRole('button', { name: 'Tentar de novo' }))
 
     await waitFor(() =>
-      expect(screen.queryByRole('heading', { name: 'A API não respondeu' })).not.toBeInTheDocument(),
+      expect(
+        screen.queryByRole('heading', { name: 'A API não respondeu' }),
+      ).not.toBeInTheDocument(),
     )
     expect(pedidos).toBe(2)
   })
