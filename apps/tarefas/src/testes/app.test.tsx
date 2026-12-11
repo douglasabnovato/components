@@ -161,6 +161,38 @@ describe('API desligada', () => {
     expect(screen.getByRole('button', { name: 'Tentar de novo' })).toBeInTheDocument()
   })
 
+  it('"Tentar de novo" refaz o pedido que estourou o prazo (#76)', async () => {
+    /* O primeiro pedido fica pendurado até o prazo; os seguintes respondem com a lista vazia. */
+    let pedidos = 0
+    const penduradoUmaVez = ((entrada: RequestInfo | URL) => {
+      pedidos += 1
+      if (pedidos > 1) {
+        return Promise.resolve(
+          new Response('[]', { status: 200, headers: { 'Content-Type': 'application/json' } }),
+        )
+      }
+      return new Promise<Response>((_, rejeitar) => {
+        const sinal = entrada instanceof Request ? entrada.signal : undefined
+        sinal?.addEventListener('abort', () =>
+          rejeitar(new DOMException('cancelado', 'AbortError')),
+        )
+      })
+    }) as typeof fetch
+    const usuario = userEvent.setup()
+    render(<App base="http://localhost/api" fetchFn={penduradoUmaVez} prazoMs={50} />)
+    expect(await screen.findByRole('heading', { name: 'A API não respondeu' })).toBeInTheDocument()
+    expect(pedidos).toBe(1)
+
+    await usuario.click(screen.getByRole('button', { name: 'Tentar de novo' }))
+
+    await waitFor(() =>
+      expect(
+        screen.queryByRole('heading', { name: 'A API não respondeu' }),
+      ).not.toBeInTheDocument(),
+    )
+    expect(pedidos).toBe(2)
+  })
+
   it('no site publicado, trata o 504 do encaminhamento como servidor fora do ar', async () => {
     vi.stubEnv('DEV', false)
     try {
