@@ -42,6 +42,24 @@
 
 **Por que "Finalizado: não":** o 9 voltou a Parcial em 09/12/2026, com 6 alertas do Dependabot sem decisão, 2 de produção (`react-router`, #7 e #8); corrigir é subir as versões, o que baixa pacotes e pede o aval do responsável, ou ele decide numa ADR. Os parciais 3 e 5 dependem do responsável, cada um com issue e o rótulo `depende-do-responsavel`: servidor no Render pelo Blueprint (#28, passo a passo em `docs/DEPLOY.md`) e conta do GoatCounter (#27). Até 08/12, o 9 atendia com a ADR 0005 (16/11/2026).
 
+## Desempenho dos filhos (critério 7)
+
+Medido em 22/12/2026, entre 07h15 e 07h20, no site publicado: `npx lighthouse@12.8.2 <endereço> --only-categories=performance --output=json --chrome-flags="--headless=new"` (móvel), uma rodada de aquecimento e 3 válidas por filho, todas com FCP observado abaixo de 0,5 s.
+
+| Filho                         | LCP das 3 rodadas (s) | Mediana (s) | TBT (ms) | CLS   | Elemento do LCP               |
+| ----------------------------- | --------------------- | ----------- | -------- | ----- | ----------------------------- |
+| Flix (`/flix/`)               | 2,88 / 2,98 / 2,87    | **2,88**    | 15       | 0,244 | capa do primeiro destaque     |
+| Cadastro (`/cadastro/`)       | 1,55 / 2,04 / 2,03    | 2,03        | 0        | 0,003 | título                        |
+| Heróis (`/herois/`)           | 1,96 / 1,96 / 1,96    | 1,96        | 9        | 0,001 | título                        |
+| Tarefas (`/tarefas/`)         | 1,81 / 1,81 / 1,81    | 1,81        | 0        | 0     | título                        |
+| Pelada (`/pelada/`)           | 1,80 / 1,82 / 1,82    | 1,82        | 0        | 0     | resumo                        |
+| Laboratório (`/laboratorio/`) | 2,11 / 2,03 / 2,11    | 2,11        | 0        | 0,147 | título                        |
+| Trilha (`/trilha/`)           | 1,51 / 1,81 / 1,88    | 1,81        | 9        | 0,001 | resumo                        |
+| Formulários (`/formularios/`) | sem medição           |             |          |       | espera o servidor no ar (#28) |
+
+- **Flix, acima de 2,5 s.** Fases do LCP na rodada da mediana: resposta do servidor 0,61 s, espera até pedir a imagem 1,01 s, download 0,88 s e desenho 0,37 s. O CLS de 0,244 vem do rodapé, que aparece logo abaixo do "Carregando" e desce quando o catálogo chega.
+- **Laboratório, CLS de 0,147.** O LCP está dentro do limite, mas a página se desloca quando a fonte carrega (o bom é até 0,1).
+
 ## Histórico
 
 Registro das avaliações anteriores, em texto. O estado vale só na tabela do topo.

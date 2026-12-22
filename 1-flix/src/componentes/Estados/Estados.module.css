@@ -1,5 +1,7 @@
 /* Estilos dos estados de tela. */
 .estado {
+  /* A altura da tela já fica reservada: sem isso, o rodapé aparece e pula quando o catálogo chega */
+  min-height: 100dvh;
   padding: var(--esp-16) 0;
   color: var(--texto-suave);
   text-align: center;
