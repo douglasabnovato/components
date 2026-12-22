@@ -1,0 +1,37 @@
+/*
+ * Hub no celular (critério 8 do docs/MVP.md, WCAG 1.4.10): a 375 e a 320 px, o
+ * topo cabe na tela. A página não rola para o lado mesmo com o texto cortado,
+ * porque o topo esconde a sobra; por isso o teste mede a borda de cada bloco (#77).
+ */
+import { esperarPronto } from '../../suporte/pronto'
+import { expect, test } from '../../suporte/teste'
+
+for (const largura of [375, 320]) {
+  test(`00 · Hub: o topo cabe em ${largura} px, com o mesmo respiro dos 2 lados`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: largura, height: 812 })
+    await page.goto('./')
+    await esperarPronto(page, 0)
+
+    const blocos = page.locator('#topo').locator('h1, p, dl, ul, ul a')
+    expect(await blocos.count()).toBeGreaterThanOrEqual(13)
+    const fora = await blocos.evaluateAll((elementos) => {
+      const tela = document.documentElement.clientWidth
+      return elementos
+        .map((el) => {
+          const caixa = el.getBoundingClientRect()
+          const sobra = el.scrollWidth - el.clientWidth
+          return {
+            texto: el.textContent?.trim().slice(0, 30),
+            esquerda: caixa.left,
+            direita: tela - caixa.right,
+            sobra,
+          }
+        })
+        .filter((b) => b.esquerda < 15.5 || b.direita < 15.5 || b.sobra > 1)
+    })
+    expect(fora, 'Blocos do topo fora da margem de 16 px ou com texto cortado').toEqual([])
+  })
+}
+/* Fim do teste do hub no celular. */
