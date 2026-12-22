@@ -189,11 +189,22 @@
 
 @media (max-width: 60rem) {
   .conteudo {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .mosaico {
     grid-auto-rows: 6rem;
+  }
+}
+
+/* Celular: as 3 colunas do mosaico pedem 381 px e empurravam o título para fora da tela (#77). */
+@media (max-width: 26rem) {
+  .mosaico {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bloco:nth-child(4) {
+    grid-row: auto;
   }
 }
 /* Fim dos estilos do Topo. */
