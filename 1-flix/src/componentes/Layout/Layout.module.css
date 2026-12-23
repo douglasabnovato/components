@@ -97,7 +97,9 @@
   cursor: pointer;
 }
 
+/* A altura mínima mantém o rodapé fora da tela: sem ela, ele sobe quando o "Carregando" dá lugar a um conteúdo curto (#60). */
 .conteudo {
+  min-height: 100dvh;
   width: min(100% - 2rem, var(--largura-max));
   margin-inline: auto;
   padding-block: var(--esp-8) var(--esp-16);
