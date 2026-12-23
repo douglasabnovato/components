@@ -2,6 +2,8 @@
  * Salto da tela (CLS) no Flix a 375 px: do "Carregando" até o conteúdo, nada pode
  * sair do lugar. Inclui as telas mais baixas que a janela (vídeo que não existe e
  * busca sem resultado), em que o rodapé subia para dentro dela (#60). Mede o layout-shift do Chromium.
+ * As fontes ficam sem resposta: a troca da fonte reserva pela da página também mexe
+ * no cabeçalho, de um jeito que muda com o sistema, e é outro assunto.
  */
 import { enderecoDoProjeto } from '@components/ui/ecossistema'
 import { expect, test } from '../../suporte/teste'
@@ -23,9 +25,10 @@ const TELAS = [
 for (const { nome, caminho, titulo } of TELAS) {
   test(`01 · Flix: nada salta ao abrir (${nome})`, async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 })
-    await page.goto(enderecoDoProjeto(1, caminho, !process.env.URL_BASE))
+    await page.route(/\.woff2?(\?|$)/, () => {})
+    /* O load esperaria as fontes, que não chegam. */
+    await page.goto(enderecoDoProjeto(1, caminho, !process.env.URL_BASE), { waitUntil: 'commit' })
     await expect(page.getByRole('heading', { level: 1, name: titulo })).toBeVisible()
-    await page.evaluate(() => document.fonts.ready)
 
     const cls = await page.evaluate(
       () =>
