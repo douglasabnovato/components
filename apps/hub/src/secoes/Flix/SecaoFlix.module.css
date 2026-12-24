@@ -55,6 +55,7 @@
   padding: 2px var(--esp-3);
   border: 1px solid rgb(255 255 255 / 0.6);
   border-radius: var(--raio-pilula);
+  background: rgb(0 0 0 / 0.7); /* a capa do vídeo pode ser clara */
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.06em;
