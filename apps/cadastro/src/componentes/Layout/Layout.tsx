@@ -2,17 +2,19 @@
  * Layout do Cadastro: link de salto, cabeçalho (voltar ao hub e marca),
  * conteúdo e rodapé com os créditos.
  */
-import { BotaoVoltar, SkipLink } from '@components/ui'
+import { BotaoVoltar, SkipLink, useAlturaCabecalho } from '@components/ui'
 import { Link, Outlet } from 'react-router'
 import { URL_HUB } from '../../config'
 import styles from './Layout.module.css'
 
 /* Estrutura comum às páginas. */
 export function Layout() {
+  const cabecalho = useAlturaCabecalho()
+
   return (
     <div className={styles.pagina}>
       <SkipLink />
-      <header className={styles.cabecalho}>
+      <header ref={cabecalho} className={styles.cabecalho}>
         <div className={styles.faixa}>
           <BotaoVoltar href={URL_HUB} fixo={false} rotulo="Hub" />
           <Link to="/" className={styles.marca} aria-label="Cadastro, início">

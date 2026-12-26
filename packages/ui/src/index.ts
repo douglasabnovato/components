@@ -39,6 +39,7 @@ export {
   type ProjetoEcossistema,
 } from './utilitarios/ecossistema'
 export { acertarBarraFinal } from './utilitarios/enderecoDaBase'
+export { useAlturaCabecalho } from './hooks/useAlturaCabecalho'
 export { useMovimentoReduzido } from './hooks/useMovimentoReduzido'
 export { useSecaoAtiva } from './hooks/useSecaoAtiva'
 /* Fim do ponto de entrada. */

@@ -1,9 +1,10 @@
 /*
  * NavPilula: navegação principal flutuante em pílula, centralizada no topo.
  * No desktop mostra links, um megamenu e uma ação; no celular vira um botão
- * "Menu" que abre um painel com os mesmos destinos.
+ * "Menu" que abre um painel com os mesmos destinos. O painel fecha com Esc (o
+ * foco volta ao botão), com um toque fora ou quando o foco sai da barra.
  */
-import { useEffect, useId, useState, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type FocusEvent, type ReactNode } from 'react'
 import { MegaMenu, MegaMenuGrade, type ItemMegaMenu } from '../MegaMenu/MegaMenu'
 import styles from './NavPilula.module.css'
 
@@ -34,22 +35,41 @@ export function NavPilula({
 }: Props) {
   const [aberto, setAberto] = useState(false)
   const idPainel = useId()
+  const raiz = useRef<HTMLElement>(null)
+  const botao = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     if (!aberto) return
-    /* Fecha o painel do celular com Esc. */
+    /* Fecha o painel do celular com Esc e devolve o foco ao botão. */
     function aoTeclar(evento: KeyboardEvent) {
-      if (evento.key === 'Escape') setAberto(false)
+      if (evento.key !== 'Escape') return
+      setAberto(false)
+      botao.current?.focus()
     }
+
+    /* Fecha quando o toque acontece fora da barra e do painel. */
+    function aoTocarFora(evento: MouseEvent) {
+      if (!raiz.current?.contains(evento.target as Node)) setAberto(false)
+    }
+
     document.addEventListener('keydown', aoTeclar)
-    return () => document.removeEventListener('keydown', aoTeclar)
+    document.addEventListener('mousedown', aoTocarFora)
+    return () => {
+      document.removeEventListener('keydown', aoTeclar)
+      document.removeEventListener('mousedown', aoTocarFora)
+    }
   }, [aberto])
+
+  /* Fecha quando o foco vai para a página, para o Tab não andar atrás do painel. */
+  function aoSairFoco(evento: FocusEvent) {
+    if (evento.relatedTarget && !raiz.current?.contains(evento.relatedTarget)) setAberto(false)
+  }
 
   /* Fecha o painel depois de escolher um destino. */
   const fechar = () => setAberto(false)
 
   return (
-    <header className={styles.cabecalho}>
+    <header className={styles.cabecalho} ref={raiz} onBlur={aoSairFoco}>
       <nav className={styles.pilula} aria-label="Principal">
         <a className={styles.marca} href={hrefMarca} aria-label={rotuloMarca}>
           {marca}
@@ -68,6 +88,7 @@ export function NavPilula({
         {acao ? <div className={styles.acao}>{acao}</div> : null}
 
         <button
+          ref={botao}
           type="button"
           className={styles.menu}
           aria-expanded={aberto}

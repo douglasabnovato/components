@@ -64,6 +64,7 @@ Medido em 22/12/2026, entre 07h15 e 07h20, no site publicado: `npx lighthouse@12
 
 Registro das avaliações anteriores, em texto. O estado vale só na tabela do topo.
 
+- 26/12/2026 (na branch, ainda fora da `main`): nada que recebe o foco fica atrás do cabeçalho no celular, e o menu do hub fecha quando o Tab sai dele. 7 testes de navegação e 1 de componente novos. Nenhum critério muda.
 - 09/12/2026: auditoria do MVP contra o código. O 9 volta a Parcial: 6 alertas novos do Dependabot (01 a 05/12), sem decisão, 2 de produção (`react-router` 8.5.1). Os critérios 8 e 11 ganham os números do CI da `main` de 07/12 (309 Vitest, 41 de navegação, 6 de e2e). **Resumo:** 10 → 9 de 12. **Finalizado:** sim → não. O bloco de estado do readme, de 16/11, foi atualizado.
 - 20/11/2026: bloco Produto padronizado, sem mudar critérios.
 - 17/11/2026: limpeza, sem reavaliar critério. As tabelas antigas viraram as linhas abaixo, para o arquivo ter uma tabela de critérios só, um resumo e um finalizado.

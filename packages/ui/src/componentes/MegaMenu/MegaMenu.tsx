@@ -1,9 +1,10 @@
 /*
  * MegaMenu: botão de divulgação (disclosure) que abre um painel com itens
- * de ícone, título e descrição. Fecha com Esc, clique fora ou ao escolher.
+ * de ícone, título e descrição. Fecha com Esc, clique fora, ao escolher
+ * ou quando o foco sai dele, para o Tab não andar atrás do painel.
  * MegaMenuGrade pode ser usada sozinha como índice visual.
  */
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type FocusEvent, type ReactNode } from 'react'
 import styles from './MegaMenu.module.css'
 
 export type ItemMegaMenu = {
@@ -81,8 +82,17 @@ export function MegaMenu({ rotulo, itens, className }: Props) {
     }
   }, [aberto])
 
+  /* Fecha quando o foco vai para um elemento de fora. Sem destino (troca de janela), continua aberto. */
+  function aoSairFoco(evento: FocusEvent) {
+    if (evento.relatedTarget && !raiz.current?.contains(evento.relatedTarget)) setAberto(false)
+  }
+
   return (
-    <div className={[styles.megamenu, className].filter(Boolean).join(' ')} ref={raiz}>
+    <div
+      className={[styles.megamenu, className].filter(Boolean).join(' ')}
+      ref={raiz}
+      onBlur={aoSairFoco}
+    >
       <button
         ref={botao}
         type="button"

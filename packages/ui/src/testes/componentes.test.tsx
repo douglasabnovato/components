@@ -110,6 +110,27 @@ describe('MegaMenu', () => {
     expect(gatilho).toHaveAttribute('aria-expanded', 'false')
     expect(gatilho).toHaveFocus()
   })
+
+  it('fecha quando o Tab sai do painel e continua aberto dentro dele', async () => {
+    const usuario = userEvent.setup()
+    render(
+      <>
+        <MegaMenu rotulo="Projetos" itens={itensMega} />
+        <a href="#depois">Depois do menu</a>
+      </>,
+    )
+    const gatilho = screen.getByRole('button', { name: 'Projetos' })
+    await usuario.click(gatilho)
+
+    await usuario.tab()
+    await usuario.tab()
+    expect(screen.getByRole('link', { name: /Cadastro/ })).toHaveFocus()
+    expect(gatilho).toHaveAttribute('aria-expanded', 'true')
+
+    await usuario.tab()
+    expect(screen.getByRole('link', { name: 'Depois do menu' })).toHaveFocus()
+    expect(gatilho).toHaveAttribute('aria-expanded', 'false')
+  })
 })
 
 describe('BotaoPilula', () => {

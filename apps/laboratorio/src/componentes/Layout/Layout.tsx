@@ -2,7 +2,7 @@
  * Layout do Laboratório: link de salto, cabeçalho (voltar ao hub, marca e
  * progresso), conteúdo e rodapé com os créditos.
  */
-import { BotaoVoltar, SkipLink } from '@components/ui'
+import { BotaoVoltar, SkipLink, useAlturaCabecalho } from '@components/ui'
 import { useEffect } from 'react'
 import { Link, Outlet, useLocation } from 'react-router'
 import { URL_HUB } from '../../config'
@@ -12,6 +12,7 @@ import styles from './Layout.module.css'
 
 /* Estrutura comum às páginas. */
 export function Layout() {
+  const cabecalho = useAlturaCabecalho()
   const { pathname } = useLocation()
   const concluidas = useConcluidas()
 
@@ -22,7 +23,7 @@ export function Layout() {
   return (
     <div className={styles.pagina}>
       <SkipLink />
-      <header className={styles.cabecalho}>
+      <header ref={cabecalho} className={styles.cabecalho}>
         <div className={styles.faixa}>
           <BotaoVoltar href={URL_HUB} fixo={false} rotulo="Hub" />
           <Link to="/" className={styles.marca} aria-label="Laboratório, índice das lições">
