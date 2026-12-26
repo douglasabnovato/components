@@ -40,7 +40,7 @@
 
 **Atendidos:** 1, 2, 4, 6, 7, 8, 10, 11 e 12. **Parciais:** 3, 5 e 9. **Não atendidos:** nenhum.
 
-**Por que "Finalizado: não":** o 9 voltou a Parcial em 09/12/2026, com 6 alertas do Dependabot sem decisão, 2 de produção (`react-router`, #7 e #8); corrigir é subir as versões, o que baixa pacotes e pede o aval do responsável, ou ele decide numa ADR. Os parciais 3 e 5 dependem do responsável, cada um com issue e o rótulo `depende-do-responsavel`: servidor no Render pelo Blueprint (#28, passo a passo em `docs/DEPLOY.md`) e conta do GoatCounter (#27). Até 08/12, o 9 atendia com a ADR 0005 (16/11/2026).
+**Por que "Finalizado: não":** o 9 voltou a Parcial em 09/12/2026, com 6 alertas do Dependabot sem decisão, 2 de produção (`react-router`, #7 e #8); corrigir é subir as versões, o que baixa pacotes e pede o aval do responsável, ou ele decide numa ADR. Os parciais 3 e 5 dependem do responsável, cada um com issue e o rótulo `depende-do-responsavel`: servidor no Render pelo Blueprint (#28, passo a passo em `docs/DEPLOY.md`) e visitas no painel do GoatCounter (#27). Até 08/12, o 9 atendia com a ADR 0005 (16/11/2026).
 
 ## Desempenho dos filhos (critério 7)
 

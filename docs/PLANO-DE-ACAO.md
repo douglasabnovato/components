@@ -143,7 +143,7 @@ Execuções descartadas: FCP observado acima de ~2 s ou `NO_FCP` (CPU da máquin
 
 **Problema e público.** Quem avalia um dev front-end (recrutador, pessoa técnica) quer ver, numa visita, várias abordagens de React funcionando e o código por trás delas.
 
-**Hipótese e meta.** Se o hub mostrar 8 aplicações React em um só lugar, quem avalia abre ao menos 2 delas na mesma visita. Meta proposta; medir depende da conta de medição (#27).
+**Hipótese e meta.** Se o hub mostrar 8 aplicações React em um só lugar, quem avalia abre ao menos 2 delas na mesma visita. Meta proposta; a conta responde desde 25/12; falta conferir visitas no painel (#27).
 
 **O que a pesquisa trouxe.**
 
