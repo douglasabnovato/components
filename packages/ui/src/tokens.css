@@ -72,7 +72,7 @@ html {
    do useAlturaCabecalho. Não use scroll-padding-top no html: focar um item do
    próprio cabeçalho faria a página pular. */
 :where(main, main [id], main [tabindex], main a, main button, main input, main select),
-:where(main textarea, main summary, main iframe, footer a, footer button) {
+:where(main textarea, main summary, main iframe, footer[id], footer a, footer button) {
   scroll-margin-top: max(6rem, calc(var(--altura-cabecalho, 0px) + 0.75rem));
 }
 
