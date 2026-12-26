@@ -5,5 +5,5 @@
 export { categoriasComVideos, destaqueDaCategoria, videosDaCategoria } from './catalogo'
 export { catalogoInicial } from './seed'
 export type { Catalogo, Categoria, Video } from './tipos'
-export { capaDoVideo } from './youtube'
+export { capaDoVideo, capasDoVideo } from './youtube'
 /* Fim da API pública do domínio. */
