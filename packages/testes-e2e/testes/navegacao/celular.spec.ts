@@ -34,4 +34,28 @@ for (const largura of [375, 320]) {
     expect(fora, 'Blocos do topo fora da margem de 16 px ou com texto cortado').toEqual([])
   })
 }
+
+/* A barra é fixa e não faz a página rolar: sem medir a borda, o botão Menu cortado passaria despercebido. */
+for (const fonte of ['do projeto', 'reserva larga']) {
+  test(`00 · Hub: a barra do topo cabe em 320 px com a fonte ${fonte}`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 })
+    await page.goto('./')
+    await esperarPronto(page, 0)
+    if (fonte === 'reserva larga') {
+      await page.addStyleTag({
+        content: '* { font-family: Verdana, "DejaVu Sans", sans-serif !important; }',
+      })
+    }
+
+    const barra = page.getByRole('navigation', { name: 'Principal' })
+    const direita = () =>
+      barra.evaluate((el) =>
+        Math.max(...[el, ...el.children].map((x) => x.getBoundingClientRect().right)),
+      )
+    expect(await direita()).toBeLessThanOrEqual(304.5)
+    await barra.getByRole('button', { name: 'Menu' }).click()
+    await expect(barra.getByRole('button', { name: 'Fechar' })).toBeVisible()
+    expect(await direita()).toBeLessThanOrEqual(304.5)
+  })
+}
 /* Fim do teste do hub no celular. */

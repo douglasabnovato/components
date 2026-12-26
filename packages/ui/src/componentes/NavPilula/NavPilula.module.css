@@ -128,4 +128,33 @@
     display: none;
   }
 }
+
+/* Celular estreito: marca, ação e menu cabem na tela a 320 px, também com a fonte reserva, que é mais larga. */
+@media (max-width: 26rem) {
+  .pilula {
+    gap: var(--esp-1);
+    padding-left: var(--esp-3);
+  }
+
+  .acao > a,
+  .menu {
+    padding-inline: var(--esp-3);
+    font-size: 0.875rem;
+  }
+
+  .menu {
+    min-height: 2.75rem;
+  }
+}
+
+@media (max-width: 22rem) {
+  .marca svg {
+    display: none;
+  }
+
+  .acao > a,
+  .menu {
+    padding-inline: var(--esp-2);
+  }
+}
 /* Fim dos estilos da NavPilula. */
