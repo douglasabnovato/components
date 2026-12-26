@@ -9,6 +9,7 @@
 
 .conteudo {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(var(--esp-8), 5vw, var(--esp-16));
   width: min(100% - 2rem, var(--largura-max));
   margin-inline: auto;
@@ -16,6 +17,7 @@
 
 .total {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(var(--esp-8), 5vw, var(--esp-16));
 }
 

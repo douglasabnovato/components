@@ -2,7 +2,7 @@
  * Layout do Flix: link de salto, cabeçalho (voltar ao hub, logo, navegação,
  * busca e "Novo vídeo"), conteúdo das rotas e rodapé com os créditos.
  */
-import { BotaoVoltar, SkipLink } from '@components/ui'
+import { BotaoVoltar, SkipLink, useAlturaCabecalho } from '@components/ui'
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate, useSearchParams } from 'react-router'
 import { URL_HUB } from '../../config'
@@ -46,6 +46,7 @@ function Busca({ atual }: { atual: string }) {
 
 /* Estrutura comum a todas as páginas. */
 export function Layout() {
+  const cabecalho = useAlturaCabecalho()
   const { pathname } = useLocation()
   const [parametros] = useSearchParams()
   const buscaAtual = parametros.get('busca') ?? ''
@@ -57,7 +58,7 @@ export function Layout() {
   return (
     <div className={styles.pagina}>
       <SkipLink />
-      <header className={styles.cabecalho}>
+      <header ref={cabecalho} className={styles.cabecalho}>
         <div className={styles.faixa}>
           <BotaoVoltar href={URL_HUB} fixo={false} rotulo="Hub" />
           <Link to="/" className={styles.marca} aria-label="Flix, página inicial">

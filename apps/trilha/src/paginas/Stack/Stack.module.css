@@ -141,7 +141,6 @@
   border: 1px solid var(--borda);
   border-radius: var(--raio-g);
   background: var(--superficie);
-  scroll-margin-top: 7rem;
 }
 
 .card:target,

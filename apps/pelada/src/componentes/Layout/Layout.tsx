@@ -2,7 +2,7 @@
  * Layout da Pelada: link de salto, cabeçalho (voltar ao hub, logo e
  * navegação), conteúdo das rotas e rodapé com os créditos.
  */
-import { BotaoVoltar, SkipLink } from '@components/ui'
+import { BotaoVoltar, SkipLink, useAlturaCabecalho } from '@components/ui'
 import { useEffect } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { URL_HUB } from '../../config'
@@ -11,6 +11,7 @@ import styles from './Layout.module.css'
 
 /* Estrutura comum a todas as páginas. */
 export function Layout() {
+  const cabecalho = useAlturaCabecalho()
   const { pathname } = useLocation()
 
   useEffect(() => {
@@ -20,7 +21,7 @@ export function Layout() {
   return (
     <div className={styles.pagina}>
       <SkipLink />
-      <header className={styles.cabecalho}>
+      <header ref={cabecalho} className={styles.cabecalho}>
         <div className={styles.faixa}>
           <BotaoVoltar href={URL_HUB} fixo={false} rotulo="Hub" />
           <Link to="/" className={styles.marca} aria-label="Lista da Pelada, início">

@@ -6,6 +6,7 @@
  */
 import {
   capaDoVideo,
+  capasDoVideo,
   catalogoInicial,
   categoriasComVideos,
   destaqueDaCategoria,
@@ -26,6 +27,10 @@ const ocultarSeFalhar = (e: SyntheticEvent<HTMLImageElement>) => {
   e.currentTarget.style.visibility = 'hidden'
 }
 const categorias = categoriasComVideos(catalogo)
+
+/* Largura exibida de cada capa, para o navegador escolher um arquivo que não precise esticar */
+const LARGURA_DESTAQUE = 'min(78vw, 56rem)'
+const LARGURA_MINIATURA = 'auto, (min-width: 48rem) 40rem, 78vw'
 
 /* Etiqueta com a cor da categoria e texto escolhido por contraste. */
 function Rotulo({ categoria }: { categoria: Categoria }) {
@@ -58,6 +63,8 @@ function Destaque({
         onError={ocultarSeFalhar}
         className={styles.fundo}
         src={capaDoVideo(video.youtubeId)}
+        srcSet={capasDoVideo(video.youtubeId)}
+        sizes={LARGURA_DESTAQUE}
         alt=""
         loading="lazy"
       />
@@ -94,6 +101,8 @@ export function SecaoFlix() {
               onError={ocultarSeFalhar}
               className={styles.miniatura}
               src={capaDoVideo(video.youtubeId)}
+              srcSet={capasDoVideo(video.youtubeId)}
+              sizes={LARGURA_MINIATURA}
               alt=""
               loading="lazy"
             />

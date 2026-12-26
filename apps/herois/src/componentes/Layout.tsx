@@ -3,7 +3,7 @@
  * vira painel no celular (aria-expanded, Esc fecha e devolve o foco, fecha ao
  * navegar), conteúdo e rodapé. Estilizado só com utilitários do Tailwind.
  */
-import { BotaoVoltar, SkipLink } from '@components/ui'
+import { BotaoVoltar, SkipLink, useAlturaCabecalho } from '@components/ui'
 import { MotionConfig } from 'motion/react'
 import { useEffect, useId, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
@@ -25,6 +25,7 @@ function classeLink({ isActive }: { isActive: boolean }) {
 
 /* Estrutura comum e controle do menu. */
 export function Layout() {
+  const cabecalho = useAlturaCabecalho()
   const { pathname } = useLocation()
   const [aberto, setAberto] = useState(false)
   const [rotaDoMenu, setRotaDoMenu] = useState(pathname)
@@ -56,7 +57,10 @@ export function Layout() {
     <MotionConfig reducedMotion="user">
       <div className="grid min-h-dvh grid-cols-[minmax(0,1fr)] grid-rows-[auto_1fr_auto]">
         <SkipLink />
-        <header className="sticky top-0 z-40 border-b border-borda bg-fundo/90 backdrop-blur">
+        <header
+          ref={cabecalho}
+          className="sticky top-0 z-40 border-b border-borda bg-fundo/90 backdrop-blur"
+        >
           <div className="mx-auto flex w-[min(100%-2rem,76rem)] flex-wrap items-center gap-4 py-3">
             <BotaoVoltar href={URL_HUB} fixo={false} rotulo="Hub" />
             <Link

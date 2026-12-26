@@ -40,6 +40,15 @@ export function capaDoVideo(youtubeId: string) {
   return `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`
 }
 
+/*
+ * Capas maiores para o srcset, com a largura real de cada arquivo. O YouTube só gera a de 1280
+ * para vídeo enviado em HD: use com vídeos conhecidos (o catálogo inicial), não com os que a pessoa cadastra.
+ */
+export function capasDoVideo(youtubeId: string) {
+  const base = `https://i.ytimg.com/vi/${youtubeId}`
+  return `${base}/hqdefault.jpg 480w, ${base}/sddefault.jpg 640w, ${base}/maxresdefault.jpg 1280w`
+}
+
 /* URL do player sem cookies; autoplay porque só carrega após o clique. */
 export function playerDoVideo(youtubeId: string) {
   return `https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0`

@@ -39,7 +39,7 @@ Portfólio de engenharia front-end em React: um **hub** que apresenta **8 projet
 
 - Decidir os 6 alertas do Dependabot de 01 a 05/12: subir o `react-router` para 8.5.1 (produção, #7 e #8) e o `cross-spawn` e o `minimatch` (desenvolvimento), o que baixa pacotes, ou uma ADR (responsável).
 - #28 Publicar o servidor no Render pelo Blueprint (responsável; passo a passo em [`docs/DEPLOY.md`](docs/DEPLOY.md)).
-- #27 Criar a conta do GoatCounter `douglasabnovato` (responsável; o código já está no site).
+- #27 Conferir as visitas no painel do GoatCounter (a conta responde desde 25/12; responsável).
 - #41 Ligar a varredura de segredos (responsável); os alertas do Dependabot já respondem.
 - #76 Tarefas: sair do "Carregando tarefas…" quando a API não responde.
 - #77 Hub a 375 px: o título e o parágrafo passam da borda direita.

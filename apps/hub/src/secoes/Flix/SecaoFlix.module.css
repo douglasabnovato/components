@@ -55,6 +55,7 @@
   padding: 2px var(--esp-3);
   border: 1px solid rgb(255 255 255 / 0.6);
   border-radius: var(--raio-pilula);
+  background: rgb(0 0 0 / 0.7); /* a capa do vídeo pode ser clara */
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -66,12 +67,13 @@
 }
 
 /*
- * min-width: 0 deixa o trilho rolar dentro da seção. Sem isso, no celular, o
- * trilho alargava a coluna e cortava cartões e a lista de tecnologias fora da
- * tela (o axe via o texto escuro sobre o fundo da página).
+ * A coluna de largura limitada deixa o trilho rolar dentro da seção. Sem ela, no
+ * celular, o trilho alargava a coluna e cortava abas, cartões e a lista de
+ * tecnologias fora da tela (o axe via o texto escuro sobre o fundo da página).
  */
 .categorias {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--esp-4);
   min-width: 0;
 }

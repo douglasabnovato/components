@@ -2,7 +2,7 @@
  * Testes da extração do ID do YouTube em todos os formatos aceitos (B9).
  */
 import { describe, expect, it } from 'vitest'
-import { capaDoVideo, extrairYoutubeId, playerDoVideo } from './youtube'
+import { capaDoVideo, capasDoVideo, extrairYoutubeId, playerDoVideo } from './youtube'
 
 describe('extrairYoutubeId', () => {
   it.each([
@@ -31,6 +31,11 @@ describe('extrairYoutubeId', () => {
 
   it('deriva capa e player sem cookies', () => {
     expect(capaDoVideo('Tn6-PIqc4UM')).toBe('https://i.ytimg.com/vi/Tn6-PIqc4UM/hqdefault.jpg')
+    expect(capasDoVideo('Tn6-PIqc4UM').split(', ')).toEqual([
+      'https://i.ytimg.com/vi/Tn6-PIqc4UM/hqdefault.jpg 480w',
+      'https://i.ytimg.com/vi/Tn6-PIqc4UM/sddefault.jpg 640w',
+      'https://i.ytimg.com/vi/Tn6-PIqc4UM/maxresdefault.jpg 1280w',
+    ])
     expect(playerDoVideo('Tn6-PIqc4UM')).toContain('youtube-nocookie.com/embed/Tn6-PIqc4UM')
   })
 })

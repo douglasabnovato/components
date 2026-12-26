@@ -2,7 +2,7 @@
  * Layout da Trilha: link de salto, cabeçalho (voltar ao hub, logo, navegação
  * e progresso geral), conteúdo das rotas e rodapé com créditos.
  */
-import { BotaoVoltar, SkipLink } from '@components/ui'
+import { BotaoVoltar, SkipLink, useAlturaCabecalho } from '@components/ui'
 import { useEffect } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { URL_HUB } from '../../config'
@@ -14,6 +14,7 @@ import styles from './Layout.module.css'
 
 /* Estrutura comum a todas as páginas. */
 export function Layout() {
+  const cabecalho = useAlturaCabecalho()
   const { pathname, hash } = useLocation()
   const assistidos = useAssistidos()
 
@@ -24,7 +25,7 @@ export function Layout() {
   return (
     <div className={styles.pagina}>
       <SkipLink />
-      <header className={styles.cabecalho}>
+      <header ref={cabecalho} className={styles.cabecalho}>
         <div className={styles.faixa}>
           <BotaoVoltar href={URL_HUB} fixo={false} rotulo="Hub" />
           <Link to="/" className={styles.marca} aria-label="Trilha React, início">
