@@ -58,4 +58,32 @@ for (const fonte of ['do projeto', 'reserva larga']) {
     expect(await direita()).toBeLessThanOrEqual(304.5)
   })
 }
+
+/* As seções também escondem a sobra (overflow: clip): texto além da borda some sem rolagem.
+   Fica de fora o que rola de propósito (trilho, tabela) e o carrossel, que mostra a ponta do vizinho. */
+for (const largura of [375, 320]) {
+  test(`00 · Hub: nenhuma seção corta texto em ${largura} px`, async ({ page }) => {
+    await page.setViewportSize({ width: largura, height: 812 })
+    await page.goto('./')
+    await esperarPronto(page, 0)
+
+    const cortados = await page.locator('section[id^="filho-"]').evaluateAll((secoes) => {
+      const tela = document.documentElement.clientWidth
+      const rolaOuEspia = (el: Element) => {
+        for (let pai = el.parentElement; pai; pai = pai.parentElement) {
+          if (pai.matches('[aria-roledescription="carrossel"]')) return true
+          if (/auto|scroll/.test(getComputedStyle(pai).overflowX)) return true
+        }
+        return false
+      }
+      return secoes.flatMap((secao) =>
+        [...secao.querySelectorAll('*')]
+          .filter((el) => el.textContent?.trim() && el.getBoundingClientRect().width > 2)
+          .filter((el) => el.getBoundingClientRect().right > tela + 1 && !rolaOuEspia(el))
+          .map((el) => `${secao.id}: ${el.textContent?.trim().slice(0, 30)}`),
+      )
+    })
+    expect(cortados).toEqual([])
+  })
+}
 /* Fim do teste do hub no celular. */

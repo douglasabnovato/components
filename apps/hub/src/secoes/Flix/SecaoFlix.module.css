@@ -67,12 +67,13 @@
 }
 
 /*
- * min-width: 0 deixa o trilho rolar dentro da seção. Sem isso, no celular, o
- * trilho alargava a coluna e cortava cartões e a lista de tecnologias fora da
- * tela (o axe via o texto escuro sobre o fundo da página).
+ * A coluna de largura limitada deixa o trilho rolar dentro da seção. Sem ela, no
+ * celular, o trilho alargava a coluna e cortava abas, cartões e a lista de
+ * tecnologias fora da tela (o axe via o texto escuro sobre o fundo da página).
  */
 .categorias {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--esp-4);
   min-width: 0;
 }

@@ -5,8 +5,10 @@ section.secao {
   --superficie-2: #1b1c20;
 }
 
+/* A coluna limitada impede que a tabela, mais larga que o celular, empurre o título para fora da tela. */
 .demo {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--esp-6);
   width: min(100%, 48rem);
   margin-inline: auto;
@@ -19,6 +21,11 @@ section.secao {
 
 .painel {
   min-height: 15rem;
+}
+
+/* No celular, a tabela rola dentro do painel: idade, Editar e Excluir ficam ao alcance. */
+.painel:has(> .tabela) {
+  overflow-x: auto;
 }
 
 .tabela {
