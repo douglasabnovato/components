@@ -7,12 +7,19 @@ import { render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { ChamadaProjeto } from '../componentes/Secao/Secao'
 import { projetos } from '../dados/projetos'
-import { ENDERECO_CONTAGEM, contarClique, deveMedir, iniciarMedicao } from '../medicao'
+import {
+  ENDERECO_CONTAGEM,
+  contarClique,
+  deveMedir,
+  iniciarMedicao,
+  nomeNoPainel,
+} from '../medicao'
 
 const seletor = 'script[data-goatcounter]'
 
 afterEach(() => {
   document.querySelectorAll(seletor).forEach((s) => s.remove())
+  Reflect.deleteProperty(window, 'goatcounter')
 })
 
 describe('medição de uso', () => {
@@ -41,6 +48,12 @@ describe('medição de uso', () => {
     expect(scripts[0]?.src).toBe('https://gc.zgo.at/count.js')
   })
 
+  it('manda a visita com o nome do projeto, antes de o script chegar', () => {
+    iniciarMedicao(document, { producao: true, automatizado: false })
+    expect(Reflect.get(window, 'goatcounter')).toEqual({ path: nomeNoPainel })
+    expect(nomeNoPainel('/')).toBe('/components/')
+  })
+
   it('marca o clique em "Abrir <projeto>" como evento', () => {
     const projeto = projetos.find((p) => p.status === 'publicado')
     if (!projeto) throw new Error('Nenhum projeto publicado nos dados')
@@ -62,6 +75,7 @@ describe('medição de uso', () => {
     const botao = document.createElement('a')
     botao.dataset.evento = 'abrir-filho-1'
     expect(contarClique(botao, undefined)).toBe(false)
+    expect(contarClique(botao, {})).toBe(false)
     expect(contador.count).not.toHaveBeenCalled()
   })
 })

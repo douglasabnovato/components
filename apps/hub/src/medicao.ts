@@ -15,9 +15,17 @@ type Ambiente = { producao: boolean; automatizado: boolean }
 
 type Contador = { count: (dados: { path: string; title?: string; event: boolean }) => void }
 
+/* Antes de o script chegar, existe só o `path`; o `count` vem com ele. */
+type Goatcounter = Partial<Contador> & { path?: (caminho: string) => string }
+
+/* Os sites do portfólio dividem a mesma conta: o prefixo separa o Components no painel. */
+export function nomeNoPainel(caminho: string) {
+  return `/components${caminho}`
+}
+
 /* Envia o evento do elemento clicado, se ele (ou um ancestral) tiver data-evento. */
-export function contarClique(alvo: EventTarget | null, contador: Contador | undefined) {
-  if (!(alvo instanceof Element) || !contador) return false
+export function contarClique(alvo: EventTarget | null, contador: Partial<Contador> | undefined) {
+  if (!(alvo instanceof Element) || !contador?.count) return false
   const elemento = alvo.closest<HTMLElement>('[data-evento]')
   const nome = elemento?.dataset.evento
   if (!nome) return false
@@ -34,8 +42,9 @@ export function deveMedir({ producao, automatizado }: Ambiente) {
 export function iniciarMedicao(documento: Document, ambiente: Ambiente) {
   if (!deveMedir(ambiente)) return false
   if (documento.querySelector('script[data-goatcounter]')) return true
+  const janela = documento.defaultView as (Window & { goatcounter?: Goatcounter }) | null
+  if (janela) janela.goatcounter = { ...janela.goatcounter, path: nomeNoPainel }
   documento.addEventListener('click', (evento) => {
-    const janela = documento.defaultView as (Window & { goatcounter?: Contador }) | null
     contarClique(evento.target, janela?.goatcounter)
   })
   const script = documento.createElement('script')
