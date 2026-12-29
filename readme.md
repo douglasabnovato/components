@@ -21,7 +21,7 @@ Portfólio de engenharia front-end em React: um **hub** que apresenta **8 projet
 
 ## Estado e próximos passos (revisão de 09/12/2026)
 
-**Critérios do MVP:** 9 de 12 atendidos; Finalizado: não ([`docs/MVP.md`](docs/MVP.md), 09/12/2026). Os parciais 3 e 5 dependem do responsável (#28, #27). O 9 voltou a Parcial: há 6 alertas do Dependabot sem decisão (01 a 05/12), 2 deles de produção (`react-router`, corrigido na 8.5.1); o alerta do `minimatch` da ADR 0005 já fechou.
+**Critérios do MVP:** 9 de 12 atendidos; Finalizado: não ([`docs/MVP.md`](docs/MVP.md), 09/12/2026). Os parciais 3 e 5 dependem do responsável (#28, #27). O 9 está Parcial: há alertas do Dependabot sem decisão, parte deles de produção (`react-router`, corrigido na 8.5.1); o alerta do `minimatch` da ADR 0005 já fechou.
 
 **O que foi feito**
 
@@ -37,13 +37,12 @@ Portfólio de engenharia front-end em React: um **hub** que apresenta **8 projet
 
 **O que queremos fazer**
 
-- Decidir os 6 alertas do Dependabot de 01 a 05/12: subir o `react-router` para 8.5.1 (produção, #7 e #8) e o `cross-spawn` e o `minimatch` (desenvolvimento), o que baixa pacotes, ou uma ADR (responsável).
+- Decidir os alertas do Dependabot: subir o `react-router` para 8.5.1 (produção) e o `cross-spawn` e o `minimatch` (desenvolvimento), o que baixa pacotes, ou uma ADR (responsável).
 - #28 Publicar o servidor no Render pelo Blueprint (responsável; passo a passo em [`docs/DEPLOY.md`](docs/DEPLOY.md)).
 - #27 Conferir as visitas no painel do GoatCounter (a conta responde desde 25/12; responsável).
 - #41 Ligar a varredura de segredos (responsável); os alertas do Dependabot já respondem.
 - #76 Tarefas: sair do "Carregando tarefas…" quando a API não responde.
 - #77 Hub a 375 px: o título e o parágrafo passam da borda direita.
-- #78 Hub: "7 projetos" no title e na descrição, e "8 projetos" na página.
 - #60 Medir o LCP dos 8 filhos no site publicado.
 - #23 Dividir o JavaScript da primeira carga do hub.
 - #47 Rodar a navegação e o axe no site depois de cada merge na `main`.
