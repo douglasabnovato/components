@@ -23,7 +23,8 @@
 
 .barraTopo a {
   border-color: rgb(255 255 255 / 0.5);
-  background: rgb(0 0 0 / 0.2); /* branco translúcido deixava o texto em 3,47:1 (o axe não mede sobre degradê) */
+  /* branco translúcido deixava o texto em 3,47:1 (o axe não mede sobre degradê) */
+  background: rgb(0 0 0 / 0.2);
   color: #ffffff;
 }
 
