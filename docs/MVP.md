@@ -13,11 +13,11 @@
 - **Problema:** quem avalia quer ver, num só lugar e sem instalar nada, 8 projetos React funcionando com dados e regras reais.
 - **Público:** quem avalia o portfólio.
 - **Hipótese:** acreditamos que mostrar os 8 projetos funcionando num só lugar fará quem avalia abrir ao menos 2 deles na mesma visita. Saberemos quando o painel do GoatCounter (`douglasabnovato`) mostrar essa razão.
-- **Métrica:** eventos `abrir-filho-N` divididos pelas visitas em `/`, medido por GoatCounter (a conta responde desde 25/12; falta conferir visitas no painel, #27) — meta: 2 ou mais (o dobro), na primeira semana com dados.
+- **Métrica:** eventos `abrir-filho-N` divididos pelas visitas em `/components/` (até esta versão ir ao ar, o painel as mostra em `/`), medido por GoatCounter (a conta responde desde 25/12; falta conferir visitas no painel, #27) — meta: 2 ou mais (o dobro), na primeira semana com dados.
 
 **Problema e público:** quem avalia o portfólio quer ver, num só lugar, 8 projetos React funcionando com dados e regras reais, sem instalar nada.
 
-**Hipótese:** acreditamos que mostrar os 8 projetos funcionando num só lugar fará quem avalia abrir ao menos 2 deles na mesma visita. **Meta:** na primeira semana com dados, eventos `abrir-filho-N` em número igual ou maior que o dobro das visitas em `/`. **Saberemos quando** o painel do GoatCounter (`douglasabnovato`) mostrar essa razão, que falta conferir (#27).
+**Hipótese:** acreditamos que mostrar os 8 projetos funcionando num só lugar fará quem avalia abrir ao menos 2 deles na mesma visita. **Meta:** na primeira semana com dados, eventos `abrir-filho-N` em número igual ou maior que o dobro das visitas em `/components/`. **Saberemos quando** o painel do GoatCounter (`douglasabnovato`) mostrar essa razão, que falta conferir (#27).
 
 **Fora do MVP:** novas aplicações, conta única entre as aplicações, publicação do pacote de interface, banco persistente no Render (o disco gratuito volta aos dados de exemplo) e domínio próprio ou plano pago.
 
